@@ -1,4 +1,4 @@
-// Builds dist/index.html from games.json + src/*. No dependencies, Node 18+.
+// Builds dist/index.html from games.json + the files next to it. No dependencies, Node 18+.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
@@ -55,8 +55,8 @@ const origins = [...new Set(games.map(g => { try { return new URL(g.image).origi
 
 const data = JSON.stringify({ settings, games }).replace(/</g, '\\u003c');
 
-// src/logo.svg is inlined as the Games tab icon (replace the file to change it)
-const logoSrc = read('src/logo.svg');
+// logo.svg is inlined as the Games tab icon (replace the file to change it)
+const logoSrc = read('logo.svg');
 const viewBox = (/viewBox="([^"]+)"/.exec(logoSrc) || [])[1] || '0 0 100 100';
 const logo = '<svg class="logo" viewBox="' + viewBox + '" aria-hidden="true" focusable="false">' +
   logoSrc.replace(/<\?xml[^>]*\?>/, '').replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').trim() + '</svg>';
@@ -65,16 +65,16 @@ const fill = {
   TITLE: esc(settings.title),
   DESCRIPTION: esc(settings.description),
   PRECONNECT: origins.map(o => `<link rel="preconnect" href="${esc(o)}">`).join('\n'),
-  STYLE: minCss(read('src/style.css')),
+  STYLE: minCss(read('style.css')),
   LOGO: logo,
   LINK_GAMES: esc(settings.links.games),
   LINK_CHAT: esc(settings.links.chat),
   NOSCRIPT: games.map(g => `<li><a href="${esc(g.url)}">${esc(g.name)}</a></li>`).join(''),
   DATA: data,
-  SCRIPT: read('src/app.js').replace(/<\/script/gi, '<\\/script'),
+  SCRIPT: read('app.js').replace(/<\/script/gi, '<\\/script'),
 };
 
-let html = read('src/index.html');
+let html = read('index.html');
 for (const [k, v] of Object.entries(fill)) html = html.replace(`{{${k}}}`, () => v);
 
 const out = join(root, 'dist');

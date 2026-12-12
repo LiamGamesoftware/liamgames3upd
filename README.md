@@ -23,7 +23,7 @@ Add an entry to `games` in `games.json`:
 - `image`: a full link, or a file you put in the `images/` folder. Files in `images/` are the most reliable. Google Drive and Google Sites links often stop working outside Google.
 - `tags`: drive search, the filter chips and "More like this".
 
-To change the logo in the top bar, replace `src/logo.svg`.
+To change the logo in the top bar, replace `logo.svg`.
 
 ## Publish with GitHub
 
