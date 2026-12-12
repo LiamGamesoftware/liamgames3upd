@@ -1,0 +1,45 @@
+# Optional. The site works straight from the repository root without this.
+# On every push this checks games.json. Run it by hand (Actions tab > Run workflow) to
+# publish the built, inlined version; that needs Settings > Pages > Source = GitHub Actions.
+name: Check and build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build
+        run: node build.mjs
+        env:
+          COUNTER_URL: ${{ vars.COUNTER_URL }}
+      - uses: actions/configure-pages@v5
+        if: github.event_name == 'workflow_dispatch'
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

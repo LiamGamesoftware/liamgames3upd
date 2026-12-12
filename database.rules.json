@@ -1,0 +1,22 @@
+{
+  "rules": {
+    "presence": {
+      ".read": true,
+      ".indexOn": ["t"],
+      "$sid": {
+        ".write": "$sid.length <= 40",
+        ".validate": "newData.hasChild('t') && newData.child('t').isNumber() && (!newData.hasChild('g') || (newData.child('g').isString() && newData.child('g').val().length <= 64))",
+        "t": {},
+        "g": {},
+        "$other": { ".validate": false }
+      }
+    },
+    "peaks": {
+      ".read": true,
+      "$key": {
+        ".write": "$key.length <= 64",
+        ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 1000000 && (!data.exists() || newData.val() > data.val())"
+      }
+    }
+  }
+}
