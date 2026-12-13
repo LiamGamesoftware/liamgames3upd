@@ -39,10 +39,15 @@ const games = (raw.games || []).map((g, i) => {
   if (!isUrl(g.image)) errors.push(`${at}: "image" must be an http(s) link or a path like images/foo.png`);
   if (g.tags !== undefined && !(Array.isArray(g.tags) && g.tags.every(t => typeof t === 'string'))) errors.push(`${at}: "tags" must be a list of words`);
   if (!['play', 'download'].includes(g.action)) errors.push(`${at}: "action" must be "play" or "download"`);
+  for (const k of ['developer', 'released']) if (g[k] !== undefined && typeof g[k] !== 'string') errors.push(`${at}: "${k}" must be text`);
+  if (g.screenshots !== undefined && !(Array.isArray(g.screenshots) && g.screenshots.every(isUrl))) errors.push(`${at}: "screenshots" must be a list of links or paths`);
   return { ...g, description: String(g.description || ''), tags: g.tags || [] };
 }).filter(Boolean);
 
 if (settings.counterUrl && !/^https:\/\//.test(settings.counterUrl)) errors.push('counterUrl must start with https://');
+const adm = settings.admin || {};
+if (adm.apiKey && !adm.email) errors.push('admin.email is required when admin.apiKey is set');
+if (adm.apiKey && !settings.counterUrl) errors.push('admin needs counterUrl (the database address)');
 if (errors.length) {
   console.error('Build failed:\n - ' + errors.join('\n - '));
   process.exit(1);

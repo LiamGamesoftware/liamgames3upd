@@ -4,7 +4,7 @@ A Steam-style page for games. One data file (`games.json`), one build step, one 
 
 ## Add a game
 
-Add an entry to `games` in `games.json`:
+You can add games from the site itself (see "Add games from the site" below), or add an entry to `games` in `games.json`:
 
 ```json
 {
@@ -22,6 +22,9 @@ Add an entry to `games` in `games.json`:
 - `action`: `"play"` shows a Play button, `"download"` shows a Download button. Required.
 - `image`: a full link, or a file you put in the `images/` folder. Files in `images/` are the most reliable. Google Drive and Google Sites links often stop working outside Google.
 - `tags`: drive search, the filter chips and "More like this".
+- `developer`, `released`, `screenshots`: optional. They show on the game's page. `screenshots` is a list of images (links or `images/` paths) shown as a gallery with thumbnails, like Steam.
+
+Every game has its own page at `#/game/<id>` (for example `https://your-site/#/game/key-master`). The Play or Download button on that page opens the game's link.
 
 To change the logo in the top bar, replace `logo.svg`.
 
@@ -52,6 +55,27 @@ GitHub Pages has no server, so this needs a small free database. It uses Firebas
 5. Push, or re-run the workflow.
 
 How it counts: each open copy of the page writes a heartbeat every 30 seconds. A page counts as open until `presenceTtl` seconds (default 90) after its last heartbeat, so a closed tab disappears from the count within about a minute and a half. Without the database the number shows 1 (you). The recorded peak only ever goes up. Anyone can write to this database, so the numbers are not cheat-proof.
+
+## Add games from the site
+
+Signed-in contributors can add and remove games from the page itself. The "+" button in the top bar appears once this is set up. It opens a password box, then a form with title, link, Play or Download, logo upload, and optional description and tags. Games added this way are saved in the database (not in `games.json`) and show up for everyone.
+
+Setup, in the same Firebase project as the player count:
+
+1. Go to **Build > Authentication > Sign-in method** and turn on **Email/Password**.
+2. Go to **Authentication > Users > Add user**. Use any email (it does not need to be real, for example `admin@games.example`) and a long password. The password is what you type on the site. Copy the **User UID** shown in the list.
+3. In `database.rules.json`, replace `PASTE_ADMIN_UID_HERE` with that UID, then paste the whole file into the database **Rules** tab and publish.
+4. Go to **Project settings > General** and copy the **Web API key**. In `games.json`, fill in `settings.admin`:
+
+```json
+"admin": { "apiKey": "your web api key", "email": "admin@games.example" }
+```
+
+5. Make sure `counterUrl` is set too, then push.
+
+Only someone signed in as that one user can add or remove games. The database rules check this on the server, so the check can't be skipped from the browser. The API key is not a secret. The password is, so make it long. Firebase blocks repeated wrong guesses for a while.
+
+Logos are shrunk in the browser to at most 480 x 240 and saved inside the database entry (the rules cap them at about 100 KB). Removing a game removes its logo too. To keep a game permanently in your files, add it to `games.json` instead.
 
 ## How recommendations work
 

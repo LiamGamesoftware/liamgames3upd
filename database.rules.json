@@ -17,6 +17,20 @@
         ".write": "$key.length <= 64",
         ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 1000000 && (!data.exists() || newData.val() > data.val())"
       }
+    },
+    "games": {
+      ".read": true,
+      "$id": {
+        ".write": "auth != null && auth.uid === 'PASTE_ADMIN_UID_HERE' && $id.matches(/^[a-z0-9-]{1,60}$/)",
+        ".validate": "newData.hasChildren(['name', 'url', 'action', 'image'])",
+        "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60" },
+        "url": { ".validate": "newData.isString() && newData.val().length <= 500 && newData.val().matches(/^https?:\\/\\/.+/)" },
+        "action": { ".validate": "newData.val() === 'play' || newData.val() === 'download'" },
+        "image": { ".validate": "newData.isString() && newData.val().length <= 100000 && newData.val().matches(/^data:image\\/(png|jpeg|webp|gif);base64,/)" },
+        "description": { ".validate": "newData.isString() && newData.val().length <= 400" },
+        "tags": { "$i": { ".validate": "newData.isString() && newData.val().length <= 30" } },
+        "$other": { ".validate": false }
+      }
     }
   }
 }

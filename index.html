@@ -22,6 +22,9 @@
       <path d="M10 17q2-1.5 4 0"/>
     </svg>
   </button>
+  <button type="button" class="tab glass" id="openAdd" title="Add a game" aria-label="Add a game" hidden>
+    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
 
   <label class="search glass">
     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -35,7 +38,7 @@
   </div>
 </nav>
 
-<main>
+<main id="home">
   <div id="rows"></div>
 
   <section id="browse">
@@ -50,18 +53,11 @@
     <div class="grid" id="grid"></div>
   </section>
 </main>
+<main id="page" hidden></main>
 
 <footer id="foot" hidden></footer>
 
 <noscript></noscript>
-
-<!-- Game detail -->
-<div class="overlay" id="detail" hidden>
-  <div class="panel detail glass" role="dialog" aria-modal="true" aria-labelledby="dTitle">
-    <button type="button" class="close glass" data-close aria-label="Close">&#10005;</button>
-    <div id="dBody"></div>
-  </div>
-</div>
 
 <!-- Tab name menu -->
 <div class="overlay" id="tabMenu" hidden>
@@ -71,6 +67,48 @@
     <div class="choices" id="choices"></div>
   </div>
 </div>
+
+<!-- Add a game -->
+<div class="overlay" id="addMenu" hidden>
+  <div class="panel add glass" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+    <button type="button" class="close glass" data-close aria-label="Close">&#10005;</button>
+    <h2 id="addTitle">Enter password</h2>
+
+    <form id="loginForm">
+      <label>Password<input class="glass" id="fPass" type="password" autocomplete="current-password" required></label>
+      <div class="msg" id="loginMsg" role="alert"></div>
+      <button type="submit" class="btn">Unlock</button>
+    </form>
+
+    <form id="addForm" hidden>
+      <label>Title<input class="glass" id="fName" type="text" maxlength="60" required autocomplete="off"></label>
+      <label>Link<input class="glass" id="fUrl" type="url" placeholder="https://" required autocomplete="off"></label>
+      <div class="fld">Button
+        <div class="seg" id="actSeg">
+          <button type="button" class="chip glass" data-act="play" aria-pressed="true">Play</button>
+          <button type="button" class="chip glass" data-act="download" aria-pressed="false">Download</button>
+        </div>
+      </div>
+      <div class="fld">Logo
+        <div class="pick">
+          <div class="thumb" id="thumb"></div>
+          <label class="chip glass">Choose image<input type="file" id="fFile" accept="image/*" hidden></label>
+        </div>
+      </div>
+      <label>Description (optional)<textarea class="glass" id="fDesc" maxlength="400"></textarea></label>
+      <label>Tags (optional, separated by commas)<input class="glass" id="fTags" type="text" autocomplete="off"></label>
+      <div class="msg" id="addMsg" role="alert"></div>
+      <button type="submit" class="btn">Add game</button>
+    </form>
+
+    <div class="mng" id="manage" hidden>
+      <h3>Added from the site</h3>
+      <div id="mList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast glass" id="toast" role="status" hidden></div>
 
 <script src="app.js" defer></script>
 </body>
