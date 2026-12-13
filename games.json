@@ -3,6 +3,7 @@
     "title": "Games",
     "description": "Play games.",
     "counterUrl": "",
+    "admin": { "apiKey": "", "email": "" },
     "presenceTtl": 90,
     "maxSession": 90,
     "links": {
@@ -32,8 +33,8 @@
       ]
     },
     {
-      "id": "mtc",
-      "name": "Maddex Taper Clicker",
+      "id": "game-2",
+      "name": "Game 2",
       "url": "https://drive.google.com/uc?export=download&id=16lTWqgPfR_0XFbif9FPBa5VyHfvVgHol",
       "action": "download",
       "image": "https://lh3.googleusercontent.com/rd-d/ALs6j_Gs9R4TEKJeOhcwv5xWZXG-W6V4Pukyk1kgE0092eIYEe_q51yKygrYuDF0uWsUWjoza4rusK-eFaAN6ru0TLFPAWoqlAKN3_ELXEqsGeoQhkUuA4MM-Z8dKir_yi7xePsdVUvMtOiIhiqvYplPh_8n7SIuNrKCWz6oW0y9EigNpWRyFK41mxwQRFn1UkJ2Bl8BwEeogHjzX7d-3e5YXXUd6MfmYAA-lyPUptaTNpFwwXqLTWHLC367Riob_AmH7p2U_gvGPajYAgM5lUibPoQbYmDCgkUYO4FQBsxw7Kqi1fYpolSom8NOH7Femb01oe_b5uZU796uV7xOSep-QuYLFlXILmdQphteE6mKA6dJT3KAL_64oYWqh2cGPbbgM67ozEXmIj6YXVUKiEHlrzsao-367SKgJ_Zz1RI-X0P7oCGp10pwz-tRfx2OUkCqs2hzQ0OBJMR-uyaD1d2xRbd_0fuGRQemTAY6Hl9kQwg2f4v589tt6jPYs3AnVnPAckKWlYicD92I8BbYrqnioChU9euLEXnBIsH3Tj-BidVlmrBMUgM0lxSiHVHW07acdZVbrXA_7MwCR3DGxC3uj6p5o7jzgKnh-GXZDFQXSoAl7-SUzFbkk94pfCRU2WrUhdyLmls2rixO2Iph3Q2xaNUy4mtN1gkSYu0I6ayDZ69ysiJ6B8-sVgNkUWam-h8f-l3KJs5HI0KHkgXhNhKS7pat8AqI8DumAlAJEGqf4_bjv94el8cQm2ijR-h3eL5eCIGlaQ1nRdNbrP55eSHm_lo1bCbRMCl7tcf1peH6B_K-gD-eghOuOuKgPrw0VEokyBJWceQOetaoSZ3ZDbT_BFwKwteswJYur4CaW_HinAcKWLG8d_hRWx2m2lhxelQLSw_wi8_v8eXljebJ4KFOcpoQj9UeGbcbvy2HGKZS2iSBOWI877YLi__Q6_83bkZaTU3L6dhhDcCyElSrY61UaEMax32fpP6yvmnWHHsOFJ6DediGmIxBGZ-j5O8iJivPdkDVLmWeKKOwh3u3tQJ5Mdgx_hhO6Www6WRXyC4pqwhEYrVvIZylQUIj8D-JfRxqEH4_-bKx6CwxMytWcsFdvwVwyBvTEICUurfa7pPoI2fP4qJAsFXP12Eg2un6ZsTkjBVC5nmWmt1nuJ46l_6gm8JbWNWpgaE2_VMJkxb79Os=w1920-h945?auditContext=forDisplay",
@@ -43,19 +44,8 @@
       ]
     },
     {
-      "id": "chicken-tag",
-      "name": "Chicken Tag",
-      "url": "https://lh3.google.com/u/0/d/1ow7s1-6gQX7ih3DLN1LxbKPR7tAoMDSt=w1920-h945-iv1?auditContext=forDisplay",
-      "action": "play",
-      "image": "https://lh3.google.com/u/0/d/1ow7s1-6gQX7ih3DLN1LxbKPR7tAoMDSt=w1920-h945-iv1?auditContext=forDisplay",
-      "description": "A silly simulation game.",
-      "tags": [
-        "Action"
-      ]
-    },
-    {
-      "id": "df",
-      "name": "Dane's Fishing",
+      "id": "game-3",
+      "name": "Game 3",
       "url": "https://drive.google.com/uc?export=download&id=1i36JJaHzWp_DPjeOAE7v3pRmuATjvtqS",
       "action": "download",
       "image": "https://lh3.googleusercontent.com/rd-d/ALs6j_G6DBarBEqnp3xAbCaKN8g93j5aM5IRLWBpOhJ1HWoQR3y0N3bdk4Xkrgsw5a49JhWGnX7mieO5HTHLhuCnKckRHN3FPBfqnICYk_yTvLU6WZEI4JnmHq-fYzbirWV8XBkLBnQCsQmJYkQN_vqraNGBkbYrOIXyxKr-ME3aRwcjDKgzlgXP0HN2EzKc7Eml0tdEjm1wT5OrbH56Jdwav5QUQafyWmcv-sOt-TY9RTnLSevRqNCKyW6o0lY36Q7-R5u6II2wE2pgParNn9rnDHzPfHoDQXAUFJwM3zWJASYGMpSOrdjrL0FPd2MhaYKHybVu7Tl65tKEHIG_pqHIYYnHOh09C__1h7aqBvcYr5tl-5l39QnYG6WX5WgSDE4ZsXUaKXKC5cacl0Ey_-Q5HppTklcQywCrsFkJuAU3oqiNX3nMLW2myN53Tbfbd2ZtitS-HnCgN63_SkzqqYog949Sh9cwplKsoMqfn-48ibz_jjrrsWp7LdPw9FmUyUJzHy4uchWvfg7M-VPdl4DxGWzowI8S0zRGVN0DC1px2r_ueCpYNGOr-qFZ4X5rDK1DFWLX2m8lLCSBCM0XvvNhiQCB-wIjA8axz2CfI5VUl67l3xCPAkTiorCAyxeqb2Rjl7z0d05S8pRepZzAA77vV-ugNIJSEN2MiWzeveCwABjnhVFAk2kPVCk_a0b0KY03x5rUiZ8UIbAt_Kd2MInnlA40fBFVMgTF7X4E7Xkw1vLWuQRjK3bbyG3SHm8n2xP1jOLZ7u0mj24fIZsjWH0zlV7P1cDrAS3pw-lYWg3O8GiOc13ivKIVybHKRj9o1uMyVKofKCWhwkgoRAyL6az-rD0RstwRWoqA8MXeMVwjI8l87tpgp8ndOe8HaFGO9Cz4cIxt2Gx3DGY1_9-MCZiQFdsZdm85OBUX-r57LfP50iZkrzpBuS2J_Z3PcuA6EOqKjgU-kN6CycboYy6oBrrCrzVISC-t9UZ_AO_fIRA-zvmRdewof0eEQWG_6DTnEbWYtgRGvHJp6ALH9IbiU9P3oGRcXwv_uY-CXStE0TJTKJUFf1EvfQCfswmSSxlz5Vl14QHOteJN_hjsYtxKRlilvV2TPzAzP_o7ZER44SYMUpYClku_6nXuoliBbMKqVUobtZszC9SzfNK8MYRlGwVc-568jBWGdhPJAk4ZrVRm2v305WxGeX7mqA9PkAy0dB_SS6zrPUIk=w1920-h945?auditContext=prefetch",
@@ -108,6 +98,5 @@
         "Simulation"
       ]
     }
-
   ]
 }
